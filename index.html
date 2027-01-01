@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>365 Compta — Espace de transition</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="365 Compta, accueil"><span class="mark">365</span><span>Compta</span></a>
+    <span class="phase">Espace de transition</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">MIGRATION OVH</div>
+      <h1>Un portail unique,<br>sans perte de données.</h1>
+      <p>Les anciens espaces sont conservés pendant la préparation de la reprise. Le nouveau logiciel de comptabilité n’est pas encore ouvert à la saisie.</p>
+      <a class="button primary" href="https://365compta.fr/" target="_blank" rel="noopener noreferrer">Ouvrir Cap Groupe</a>
+      <p class="small">Accès historique avec les identifiants habituels. Le portail de secours sera raccordé après validation de son accès et de sa sauvegarde.</p>
+    </section>
+    <section class="panel" aria-labelledby="control">
+      <h2 id="control">Contrôler un export de sauvegarde</h2>
+      <p>Ce contrôle local lit un fichier JSON d’export du portail de secours. Il ne restaure aucune donnée, ne modifie aucun fichier et ne transmet rien au serveur.</p>
+      <div class="privacy"><strong>Confidentialité</strong><span>Le fichier reste dans votre navigateur, en mémoire uniquement. Aucun identifiant, nom de société ou montant n’est affiché ni transmis.</span></div>
+      <label class="filelabel" for="backup">Sélectionner le fichier JSON</label>
+      <input type="file" id="backup" accept=".json,application/json">
+      <div id="state" class="notice" role="status" aria-live="polite">Aucun fichier sélectionné.</div>
+      <section id="results" hidden aria-labelledby="report-title">
+        <h3 id="report-title">Rapport de contrôle</h3>
+        <div class="metricgrid" id="metrics"></div>
+        <h3>Inventaire des éléments</h3>
+        <div class="tablewrap"><table><thead><tr><th scope="col">Type</th><th scope="col">Lignes</th><th scope="col">Identifiants en conflit</th></tr></thead><tbody id="counts"></tbody></table></div>
+        <h3>Points à contrôler avant reprise</h3>
+        <ul id="issues"></ul>
+        <button id="download" class="button">Télécharger le rapport JSON</button>
+        <button id="clear" class="button secondary">Effacer de l’écran</button>
+      </section>
+    </section>
+    <section class="panel steps" aria-labelledby="progress">
+      <h2 id="progress">Étapes de la reprise</h2>
+      <ol>
+        <li><div><strong>Hébergement séparé</strong><p>Préparer le sous-domaine sans remplacer les anciens portails.</p></div></li>
+        <li><div><strong>Sauvegarde complète</strong><p>Récupérer les deux bases et les justificatifs d’origine.</p></div></li>
+        <li><div><strong>Reprise contrôlée</strong><p>Vérifier sociétés, comptes, documents, journaux et rapprochements avant tout basculement.</p></div></li>
+        <li><div><strong>Ouverture sécurisée</strong><p>Tester les droits, la connexion directe, les imports et le retour arrière.</p></div></li>
+      </ol>
+    </section>
+  </main>
+  <footer>365 Compta · Phase de migration · Aucun dépôt de données comptables en ligne sur cette page.</footer>
+</body>
+</html>
